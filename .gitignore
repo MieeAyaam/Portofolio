@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Local environment files
+.env*
+!.env.example
+
+# Local deployment and AI tooling state
+.vercel/
+.agents/
+.aistudio/

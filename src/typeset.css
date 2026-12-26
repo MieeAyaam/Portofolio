@@ -1,0 +1,340 @@
+/*
+ * Typeset — Container-aware editorial styling system for HTML & rendered markdown.
+ * One CSS file you own. Adapted to the portfolio's warm-stone / monotone tokens
+ * (Fraunces display serif, Plus Jakarta Sans body, IBM Plex Mono code/metadata).
+ *
+ * Design contract:
+ *  - Lives inside @layer components so plain Tailwind utilities win without !important.
+ *  - Zero-specificity :where() guards (including :not() inside :where()) and
+ *    escape-hatch .not-typeset / [data-not-typeset] subtrees.
+ *  - Driven by three rhythm controls: --typeset-size, --typeset-leading, --typeset-flow.
+ *  - Streaming-safe: one-directional margin-block-start only; no :last-child, :has(), :empty.
+ */
+
+@layer components {
+  .typeset {
+    --typeset-font-body: var(--font-body, inherit);
+    --typeset-font-heading: var(--font-display, inherit);
+    --typeset-font-mono: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+
+    --typeset-size: 1em;
+    --typeset-leading: 1.75;
+    --typeset-flow: 1.25em;
+
+    --typeset-color: var(--text-secondary, inherit);
+    --typeset-heading-color: var(--text-primary, inherit);
+    --typeset-muted-color: var(--text-muted, inherit);
+    --typeset-border-color: var(--border, rgba(0, 0, 0, 0.13));
+    --typeset-border-strong: var(--border-strong, rgba(0, 0, 0, 0.28));
+    --typeset-surface: var(--surface, transparent);
+    --typeset-surface-subtle: var(--surface-elevated, rgba(0, 0, 0, 0.04));
+    --typeset-link-color: var(--primary, currentColor);
+
+    font-family: var(--typeset-font-body);
+    font-size: var(--typeset-size);
+    line-height: var(--typeset-leading);
+    color: var(--typeset-color);
+    text-wrap: pretty;
+  }
+
+  /* Subtle readability bump on smaller screens */
+  @media (max-width: 640px) {
+    .typeset {
+      font-size: calc(var(--typeset-size) * 1.03);
+    }
+  }
+
+  /* Dark mode optical leading compensation */
+  .dark .typeset {
+    --typeset-leading: 1.82;
+  }
+
+  /* Preset: Editorial (biographies, case studies, essays) */
+  .typeset-editorial {
+    --typeset-font-body: var(--font-body);
+    --typeset-font-heading: var(--font-display);
+    --typeset-font-mono: var(--font-mono);
+    --typeset-size: 15.5px;
+    --typeset-leading: 1.82;
+    --typeset-flow: 1.55em;
+  }
+
+  /* Preset: Docs (policies, technical guides, structured prose) */
+  .typeset-docs {
+    --typeset-font-body: var(--font-body);
+    --typeset-font-heading: var(--font-display);
+    --typeset-font-mono: var(--font-mono);
+    --typeset-size: 15px;
+    --typeset-leading: 1.75;
+    --typeset-flow: 1.35em;
+  }
+
+  /* Preset: Reading (serif-forward roomy reading mode) */
+  .typeset-reading {
+    --typeset-font-body: var(--font-display);
+    --typeset-font-heading: var(--font-display);
+    --typeset-font-mono: var(--font-mono);
+    --typeset-size: 17px;
+    --typeset-leading: 1.88;
+    --typeset-flow: 1.8em;
+  }
+
+  /* Preset: Compact (dense UI notes, cards, chat bubbles) */
+  .typeset-compact {
+    --typeset-font-body: var(--font-body);
+    --typeset-font-heading: var(--font-body);
+    --typeset-font-mono: var(--font-mono);
+    --typeset-size: 14px;
+    --typeset-leading: 1.6;
+    --typeset-flow: 1em;
+  }
+
+  /* Preset: Accessible Large */
+  .typeset-large {
+    --typeset-size: 16px;
+    --typeset-leading: 2;
+    --typeset-flow: 1.9em;
+  }
+
+  /*
+   * Keep :not() inside :where() so every element rule maintains true (0,0,0) specificity.
+   * Opted-out subtrees (.not-typeset or [data-not-typeset]) stay untouched, including nested .typeset.
+   */
+  :where(.typeset > * + *:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: var(--typeset-flow);
+  }
+
+  :where(.typeset > :first-child:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: 0;
+  }
+
+  /* Headings derived proportionally from --typeset-size and --typeset-flow */
+  :where(
+    .typeset :is(h1, h2, h3, h4, h5, h6):not(
+      .not-typeset,
+      .not-typeset *,
+      [data-not-typeset],
+      [data-not-typeset] *
+    )
+  ) {
+    font-family: var(--typeset-font-heading);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" 40;
+    font-feature-settings: "kern" 1, "liga" 1;
+    color: var(--typeset-heading-color);
+    text-wrap: balance;
+    scroll-margin-block-start: 5.5rem;
+  }
+
+  :where(.typeset h1:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-size: 2.15em;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-block-start: calc(var(--typeset-flow) * 1.4);
+  }
+
+  :where(.typeset h2:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-size: 1.55em;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-block-start: calc(var(--typeset-flow) * 1.65);
+  }
+
+  :where(.typeset h3:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-size: 1.24em;
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    margin-block-start: calc(var(--typeset-flow) * 1.35);
+  }
+
+  :where(.typeset h4:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-size: 1.04em;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    margin-block-start: calc(var(--typeset-flow) * 1.15);
+  }
+
+  /* Tighter gap immediately following any heading (streaming-safe via adjacent sibling) */
+  :where(.typeset :is(h1, h2, h3, h4) + *:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: calc(var(--typeset-flow) * 0.52);
+  }
+
+  :where(.typeset > :is(h1, h2, h3):first-child:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: 0;
+  }
+
+  /* Paragraphs */
+  :where(.typeset p:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: var(--typeset-flow);
+  }
+
+  :where(.typeset > p:first-child:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: 0;
+  }
+
+  /* Strong & emphasis */
+  :where(.typeset :is(strong, b):not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-weight: 600;
+    color: var(--typeset-heading-color);
+  }
+
+  :where(.typeset :is(em, i):not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-style: italic;
+  }
+
+  /* Links */
+  :where(.typeset a:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    color: var(--typeset-link-color);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--typeset-border-color);
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 160ms ease, color 160ms ease;
+  }
+
+  :where(.typeset a:hover:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    text-decoration-color: var(--typeset-link-color);
+  }
+
+  /* Lists */
+  :where(.typeset :is(ul, ol):not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    padding-inline-start: 1.35em;
+    margin-block-start: calc(var(--typeset-flow) * 0.85);
+  }
+
+  :where(.typeset ul:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    list-style-type: disc;
+  }
+
+  :where(.typeset ol:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    list-style-type: decimal;
+  }
+
+  :where(.typeset li:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    padding-inline-start: 0.2em;
+  }
+
+  :where(.typeset li + li:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: calc(var(--typeset-flow) * 0.36);
+  }
+
+  :where(.typeset li::marker:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    color: var(--typeset-muted-color);
+  }
+
+  :where(.typeset :is(ul, ol) :is(ul, ol):not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: calc(var(--typeset-flow) * 0.4);
+  }
+
+  /* Blockquotes */
+  :where(.typeset blockquote:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-family: var(--typeset-font-heading);
+    font-style: italic;
+    color: var(--typeset-heading-color);
+    padding-block: calc(var(--typeset-flow) * 0.25);
+    padding-inline-start: 1.2em;
+    border-inline-start: 1.5px solid var(--typeset-border-strong);
+    margin-block-start: calc(var(--typeset-flow) * 1.15);
+  }
+
+  /* Inline code */
+  :where(.typeset code:not(pre code, .not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-family: var(--typeset-font-mono);
+    font-size: 0.86em;
+    font-weight: 500;
+    color: var(--typeset-heading-color);
+    background-color: var(--typeset-surface-subtle);
+    padding: 0.14em 0.38em;
+    border-radius: 0.35em;
+  }
+
+  /* Code blocks */
+  :where(.typeset pre:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    font-family: var(--typeset-font-mono);
+    font-size: 0.86em;
+    line-height: 1.65;
+    color: var(--typeset-heading-color);
+    background-color: var(--typeset-surface-subtle);
+    border: 1px solid var(--typeset-border-color);
+    border-radius: 0.75em;
+    padding: 1em 1.2em;
+    overflow-x: auto;
+    margin-block-start: calc(var(--typeset-flow) * 1.1);
+  }
+
+  :where(.typeset pre code:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  /* Horizontal rule */
+  :where(.typeset hr:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    border: 0;
+    border-block-start: 1px solid var(--typeset-border-color);
+    margin-block-start: calc(var(--typeset-flow) * 1.8);
+    margin-block-end: calc(var(--typeset-flow) * 1.8);
+  }
+
+  /* Responsive table scroll helper */
+  .typeset-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Tables (streaming-safe: borders sit on cells being added) */
+  :where(.typeset table:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    font-variant-numeric: tabular-nums;
+    margin-block-start: calc(var(--typeset-flow) * 1.1);
+  }
+
+  :where(.typeset thead th:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    text-align: start;
+    font-weight: 600;
+    color: var(--typeset-heading-color);
+    padding: 0.65em 0.85em;
+    border-block-end: 1.5px solid var(--typeset-border-strong);
+  }
+
+  :where(.typeset tbody td:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    padding: 0.65em 0.85em;
+    vertical-align: top;
+    border-block-start: 1px solid var(--typeset-border-color);
+  }
+
+  /* Media & captions */
+  :where(.typeset :is(img, video):not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75em;
+  }
+
+  :where(.typeset figcaption:not(.not-typeset, .not-typeset *, [data-not-typeset], [data-not-typeset] *)) {
+    margin-block-start: 0.55em;
+    font-size: 0.84em;
+    line-height: 1.55;
+    color: var(--typeset-muted-color);
+  }
+
+  /* Opt-in magazine editorial drop cap on the opening paragraph */
+  .typeset-dropcap > p:first-of-type::first-letter {
+    font-family: var(--typeset-font-heading);
+    font-weight: 500;
+    font-size: 3.35em;
+    line-height: 0.82;
+    float: left;
+    margin-inline-end: 0.12em;
+    margin-block-start: 0.08em;
+    color: var(--typeset-heading-color);
+  }
+}

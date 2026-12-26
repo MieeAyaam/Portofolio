@@ -1,0 +1,6 @@
+{
+  "name": "Muhammad Arya Portfolio Prototype",
+  "description": "UI/UX design prototype and handoff specification for Muhammad Arya's personal developer portfolio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
