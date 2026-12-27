@@ -8,13 +8,13 @@ Portfolio pribadi untuk menampilkan profil, keahlian, aktivitas, dan repositori 
 - Daftar repositori GitHub yang diperbarui melalui GitHub REST API.
 - Pencarian, filter bahasa, pengurutan, serta tampilan grid dan daftar.
 - Ringkasan statistik GitHub dan tautan langsung ke setiap repositori.
-- Endpoint API serverless untuk Vercel, dengan cache dan penanganan batas permintaan.
+- Endpoint API serverless untuk Vercel dan Netlify, dengan cache dan penanganan batas permintaan.
 - Tema gelap/terang, navigasi responsif, dan aksesibilitas keyboard.
 
 ## Persyaratan
 
 - [Bun](https://bun.sh/) 1.4 atau lebih baru.
-- Akun Vercel untuk deployment dan pengujian runtime serverless lokal.
+- Akun Vercel dan/atau Netlify untuk deployment.
 
 ## Menjalankan secara Lokal
 
@@ -32,9 +32,11 @@ Untuk menjalankan melalui runtime Vercel:
 bunx vercel dev
 ```
 
+Endpoint Netlify tersedia sebagai Functions dan menggunakan handler API yang sama dengan Vercel.
+
 ## Konfigurasi Environment
 
-Isi `.env.local` untuk pengembangan lokal. Variabel yang sama perlu ditambahkan pada **Vercel → Project Settings → Environment Variables** untuk setiap target deployment.
+Isi `.env.local` untuk pengembangan lokal. Tambahkan variabel yang sama pada pengaturan environment Vercel dan Netlify sesuai tabel. Jangan commit `.env.local`.
 
 | Variabel | Target | Keterangan |
 | --- | --- | --- |
@@ -66,6 +68,19 @@ Repositori diurutkan berdasarkan pembaruan terbaru. Daftar mencerminkan hasil Gi
 
 `GITHUB_TOKEN` bersifat opsional untuk repositori publik. Jika digunakan, tambahkan sebagai variabel server-only pada Vercel dan jangan pernah menyimpan nilainya di repository atau variabel `VITE_*`.
 
+## Deployment Cadangan ke Netlify
+
+Netlify disiapkan sebagai deployment cadangan dengan konfigurasi di `netlify.toml`.
+
+1. Di Netlify, pilih **Add new site → Import an existing project** dan hubungkan repository GitHub yang sama.
+2. Gunakan direktori root sebagai **Base directory**. Konfigurasi mem-pin Bun 1.4.5, memasang dependency dari `bun.lock` dengan frozen lockfile, membangun dengan `bun run build`, menerbitkan `dist`, dan memakai Functions di `netlify/functions`.
+3. Tambahkan variabel environment dari tabel sebelumnya di **Site configuration → Environment variables**. Variabel `GITHUB_TOKEN` bersifat opsional dan harus tetap server-only.
+4. Deploy, lalu periksa halaman `/projects`, rute SPA seperti `/about`, dan endpoint `/api/github/repositories`.
+
+Netlify Functions meneruskan ketiga endpoint GitHub ke handler API yang sama seperti Vercel. Redirect API diletakkan sebelum fallback SPA agar permintaan `/api/github/*` tidak dialihkan ke `index.html`. Security headers dasar juga disamakan dengan konfigurasi Vercel.
+
+Jika Vercel mengalami gangguan, deploy Netlify tetap independen. Alihkan domain/DNS ke domain Netlify sebagai fallback; jangan mengandalkan redirect dari Vercel karena redirect itu ikut tidak tersedia saat Vercel down.
+
 ## Pemeriksaan
 
 ```powershell
@@ -81,7 +96,7 @@ api/github/       Endpoint serverless GitHub
 public/           Aset statis, favicon, dan sitemap
 src/              Aplikasi React, komponen, data, dan tes
 vercel.json       Pengaturan build, SPA rewrite, dan security headers
+netlify.toml      Build Netlify, Functions, API rewrites, dan security headers
+netlify/functions/ Adapter Functions Netlify untuk API GitHub
 ```
-"# Portofolio" 
-"# Portofolio" 
-"# Portofolio" 
+# Portofolio
