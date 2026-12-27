@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PROFILE, PROJECTS } from './data/portfolioData';
 import { resolveRoute } from './utils/portfolioLogic';
 import { Navbar } from './components/layout/Navbar';
-import { MobileMenu } from './components/layout/MobileMenu';
+import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { Footer } from './components/layout/Footer';
 import { PageHeader } from './components/ui/PageHeader';
 import { PagePager } from './components/ui/PagePager';
@@ -48,7 +48,6 @@ export default function App() {
     resolveRoute(typeof window !== 'undefined' ? window.location.pathname : '/')
   );
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [paletteOpen, setPaletteOpen] = useState<boolean>(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
@@ -96,7 +95,6 @@ export default function App() {
   useEffect(() => {
     const onPopState = () => {
       setRoute(resolveRoute(window.location.pathname));
-      setMobileMenuOpen(false);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -108,14 +106,13 @@ export default function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
-      } else if (e.key === 'Escape') {
-        if (paletteOpen) setPaletteOpen(false);
-        if (mobileMenuOpen) setMobileMenuOpen(false);
+      } else if (e.key === 'Escape' && paletteOpen) {
+        setPaletteOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [paletteOpen, mobileMenuOpen]);
+  }, [paletteOpen]);
 
   const navigatePath = useCallback((path: string) => {
     const nextRoute = resolveRoute(path);
@@ -123,7 +120,6 @@ export default function App() {
       window.history.pushState({}, '', path);
     }
     setRoute(nextRoute);
-    setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -288,7 +284,13 @@ export default function App() {
         : route.type;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)]">
+    <div
+      className={`min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)] ${
+        route.type !== 'landing'
+          ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] xl:pb-0'
+          : ''
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--primary)] focus:text-[var(--on-primary)] focus:text-sm focus:font-semibold"
@@ -301,21 +303,14 @@ export default function App() {
           <Navbar
             route={route}
             theme={theme}
-            mobileMenuOpen={mobileMenuOpen}
             onNavigatePath={navigatePath}
             onThemeChange={setTheme}
             onOpenPalette={() => setPaletteOpen(true)}
-            onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
           />
-
-          <MobileMenu
-            open={mobileMenuOpen}
+          <MobileBottomNav
             route={route}
             theme={theme}
             onNavigatePath={navigatePath}
-            onThemeChange={setTheme}
-            onOpenPalette={() => setPaletteOpen(true)}
-            onClose={() => setMobileMenuOpen(false)}
           />
         </>
       )}

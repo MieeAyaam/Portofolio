@@ -315,7 +315,7 @@ export const HANDOFF_DESIGN_TOKENS = [
 ];
 
 export const HANDOFF_COMPONENTS = [
-  { name: 'Navbar / MobileMenu', responsibility: 'Sticky header 3 zona, penanda halaman aktif, pengalih tema, pemicu Ctrl+K, menu responsif', states: 'default, scrolled, mobile-open, focus-visible' },
+  { name: 'Navbar / MobileBottomNav', responsibility: 'Sticky header, navigasi bawah seluler yang dapat digeser, penanda halaman aktif, pengalih tema, pemicu Ctrl+K', states: 'desktop, mobile, active-route, scrolling, focus-visible' },
   { name: 'HeroSection', responsibility: 'Perkenalan editorial terbagi, tajuk utama, deskripsi singkat, tombol ajakan, kartu monogram, tautan sosial', states: 'dark, light, reduced-motion' },
   { name: 'AboutSection', responsibility: 'Biografi lengkap dengan tombol ringkas/penuh, filosofi, dan fokus belajar saat ini', states: 'concise, expanded' },
   { name: 'SkillsSection / SkillGroup', responsibility: 'Kelompok keahlian berbasis konfigurasi dengan label konteks yang jujur', states: 'default, hover' },

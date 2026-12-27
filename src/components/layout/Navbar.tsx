@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Menu, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { BrandMark } from '../ui/BrandMark';
 import { AnimatedThemeToggler } from '../ui/AnimatedThemeToggler';
 import GooeyNav, { type GooeyNavItem } from '../ui/GooeyNav';
@@ -27,15 +27,13 @@ const GOOEY_NAV_ITEMS: GooeyNavItem[] = NAV_ITEMS.map((item) => ({
 interface NavbarProps {
   route: RouteView;
   theme: ThemeMode;
-  mobileMenuOpen: boolean;
   onNavigatePath: (path: string) => void;
   onThemeChange: (theme: ThemeMode) => void;
   onOpenPalette: () => void;
-  onToggleMobileMenu: () => void;
 }
 
-function getActiveCenterId(route: RouteView): string {
-  if (route.type === 'landing' || route.type === 'home') return 'home';
+export function getActiveNavigationId(route: RouteView) {
+  if (route.type === 'home') return 'home';
   if (route.type === 'project') return 'projects';
   if (
     route.type === 'about' ||
@@ -49,22 +47,20 @@ function getActiveCenterId(route: RouteView): string {
   ) {
     return route.type;
   }
-  return 'home';
+  return null;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   route,
   theme,
-  mobileMenuOpen,
   onNavigatePath,
   onThemeChange,
   onOpenPalette,
-  onToggleMobileMenu,
 }) => {
-  const activeCenterId = getActiveCenterId(route);
+  const activeNavigationId = getActiveNavigationId(route) ?? 'home';
   const activeIndex = Math.max(
     0,
-    NAV_ITEMS.findIndex((item) => item.id === activeCenterId)
+    NAV_ITEMS.findIndex((item) => item.id === activeNavigationId)
   );
 
   return (
@@ -125,20 +121,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface)] transition-colors shrink-0 cursor-pointer"
             />
 
-            <button
-              type="button"
-              onClick={onToggleMobileMenu}
-              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors shrink-0 cursor-pointer"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
-              aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            >
-              {mobileMenuOpen ? (
-                <X className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <Menu className="w-4 h-4" aria-hidden="true" />
-              )}
-            </button>
           </div>
         </div>
       </div>

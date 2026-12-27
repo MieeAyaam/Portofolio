@@ -758,8 +758,12 @@ const GooeyNav = ({
         className: 'gooey-nav__link',
         'aria-current': index === current ? 'page' : undefined,
         onClick: event => {
-          if (!item.href || item.href === '#') event.preventDefault();
-          select(index);
+          const modified =
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+          if (!item.href || item.href === '#' || (onChange && !modified)) {
+            event.preventDefault();
+          }
+          if (!modified) select(index);
         }
       };
       return (
