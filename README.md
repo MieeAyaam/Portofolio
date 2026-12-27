@@ -100,5 +100,3 @@ netlify.toml      Build Netlify, Functions, API rewrites, dan security headers
 netlify/functions/ Adapter Functions Netlify untuk API GitHub
 ```
 # Portofolio
-# Portofolio
-# Portofolio
