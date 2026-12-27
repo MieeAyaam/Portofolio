@@ -52,7 +52,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               className={`flex items-center justify-between min-h-[44px] px-2.5 text-left text-[15px] font-semibold border-b border-[var(--border-subtle)] cursor-pointer transition-colors ${
                 isActive
                   ? 'text-[var(--on-primary)] bg-[var(--primary)] rounded-lg my-0.5 border-b-0'
-                  : 'text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
+                  : 'text-[var(--text-primary)] hover:bg-[var(--surface-elevated)] active:bg-[var(--surface-elevated)]'
               }`}
             >
               <span>{item.label}</span>

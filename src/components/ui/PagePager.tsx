@@ -30,9 +30,9 @@ export const PagePager: React.FC<PagePagerProps> = ({
               onClick={() => onNavigatePath(prev.path)}
               className="surface-card surface-card-interactive rounded-2xl p-5 sm:p-6 text-left flex items-center gap-4 group cursor-pointer"
             >
-              <span className="w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)]">
+              <span className="w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)] group-active:bg-[var(--primary)] group-active:border-[var(--primary)] group-active:text-[var(--on-primary)]">
                 <ArrowLeft
-                  className="w-4 h-4 transition-transform group-hover:-translate-x-0.5"
+                  className="w-4 h-4 transition-transform group-hover:-translate-x-0.5 group-active:-translate-x-0.5"
                   aria-hidden="true"
                 />
               </span>
@@ -69,9 +69,9 @@ export const PagePager: React.FC<PagePagerProps> = ({
                   {next.hint}
                 </p>
               </div>
-              <span className="order-2 w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)]">
+              <span className="order-2 w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)] group-active:bg-[var(--primary)] group-active:border-[var(--primary)] group-active:text-[var(--on-primary)]">
                 <ArrowRight
-                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-active:translate-x-0.5"
                   aria-hidden="true"
                 />
               </span>

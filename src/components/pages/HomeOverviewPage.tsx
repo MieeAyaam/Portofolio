@@ -298,18 +298,18 @@ export const HomeOverviewPage: React.FC<HomeOverviewPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigatePath(link.path)}
-                      className="group w-full text-left flex items-center justify-between gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                      className="group w-full text-left flex items-center justify-between gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] active:text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
                       <span>
                         <span className="font-mono text-xs text-[var(--text-muted)] mr-1.5 tabular-nums">
                           {link.num}
                         </span>
-                        <span className="group-hover:underline underline-offset-4">
+                        <span className="group-hover:underline group-active:underline underline-offset-4">
                           {link.label}
                         </span>
                       </span>
                       <ArrowRight
-                        className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0"
+                        className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-active:opacity-100 group-active:translate-x-0"
                         aria-hidden="true"
                       />
                     </button>
@@ -373,8 +373,8 @@ export const HomeOverviewPage: React.FC<HomeOverviewPageProps> = ({
                     Jelajahi repositori publik dan lihat aktivitas pengembangan terbaru.
                   </p>
                 </div>
-                <span className="w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] inline-flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)]">
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <span className="w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] inline-flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)] group-active:bg-[var(--primary)] group-active:border-[var(--primary)] group-active:text-[var(--on-primary)]">
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-active:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
 
@@ -411,8 +411,8 @@ export const HomeOverviewPage: React.FC<HomeOverviewPageProps> = ({
                 <span className="font-mono text-xs text-[var(--text-muted)] truncate">
                   {PROFILE.emailPlaceholder}
                 </span>
-                <span className="w-9 h-9 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] inline-flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)]">
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <span className="w-9 h-9 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] inline-flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)] group-active:bg-[var(--primary)] group-active:border-[var(--primary)] group-active:text-[var(--on-primary)]">
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-active:translate-x-0.5" aria-hidden="true" />
                 </span>
               </div>
             </button>
@@ -456,8 +456,8 @@ export const HomeOverviewPage: React.FC<HomeOverviewPageProps> = ({
                       <span className="text-xs font-mono text-[var(--text-muted)]">
                         {item.meta}
                       </span>
-                      <span className="w-8 h-8 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] inline-flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)]">
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <span className="w-8 h-8 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] inline-flex items-center justify-center shrink-0 transition-colors group-hover:bg-[var(--primary)] group-hover:border-[var(--primary)] group-hover:text-[var(--on-primary)] group-active:bg-[var(--primary)] group-active:border-[var(--primary)] group-active:text-[var(--on-primary)]">
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-active:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
