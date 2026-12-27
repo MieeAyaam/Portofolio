@@ -93,7 +93,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   return (
     <div
       id="mobile-navigation"
-      className="mobile-bottom-nav xl:hidden fixed inset-x-0 bottom-0 z-30 px-3"
+      className={`mobile-bottom-nav xl:hidden fixed inset-x-0 bottom-0 z-30 ${
+        theme === 'dark' ? 'mobile-bottom-nav--dark' : 'mobile-bottom-nav--light'
+      }`}
     >
       <div
         ref={scrollerRef}
@@ -112,7 +114,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             if (item.path) onNavigatePath(item.path);
           }}
           theme={theme}
-          color={theme === 'dark' ? '#f4f1eb' : '#1f1f1d'}
+          color={theme === 'dark' ? '#F2EFE9' : '#262626'}
+          activeTextColor={theme === 'dark' ? '#262626' : '#F2EFE9'}
           size="sm"
           frame
           animationTime={550}
