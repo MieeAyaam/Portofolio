@@ -10,12 +10,12 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
-  Star,
 } from 'lucide-react';
 import { PROFILE } from '../../data/portfolioData';
 import { GitHubApiError, fetchGitHubRepositories } from '../../utils/githubApi';
 import { formatShortDate } from '../../utils/portfolioLogic';
-import FadeContent from '../ui/FadeContent';
+import { BlurFade } from '../ui/BlurFade';
+import { GitHubStars } from '../ui/GitHubStars';
 import type { GitHubRepositoriesMeta, GitHubRepository } from '../../types/github';
 import type { ProjectSortOption } from '../../types/portfolio';
 
@@ -140,18 +140,84 @@ export const ProjectsSection: React.FC = () => {
     setSort('updated');
   };
 
-  const renderRepository = (repository: GitHubRepository) => {
+  const renderRepository = (repository: GitHubRepository, index: number) => {
     if (viewMode === 'list') {
       return (
-        <article
+        <BlurFade
           key={repository.id}
-          className="group flex flex-col gap-3 border-b border-[var(--border)] py-5 md:flex-row md:items-center md:justify-between"
+          delay={Math.min(index * 0.035, 0.21)}
+          className="w-full"
         >
-          <div className="min-w-0 flex-1">
-            <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
-              {repository.fullName}
-            </p>
-            <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+          <article className="group flex flex-col gap-3 border-b border-[var(--border)] py-5 md:flex-row md:items-center md:justify-between">
+            <div className="min-w-0 flex-1">
+              <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
+                {repository.fullName}
+              </p>
+              <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+                <a
+                  href={repository.htmlUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors group-hover:text-[var(--primary)]"
+                >
+                  {repository.name}
+                </a>
+              </h3>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+                {repository.description || 'Repositori ini belum memiliki deskripsi.'}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-4 text-xs text-[var(--text-secondary)]">
+              {repository.language && <span>{repository.language}</span>}
+              <GitHubStars
+                value={repository.stargazersCount}
+                className="text-xs"
+              />
+              <span className="inline-flex items-center gap-1">
+                <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
+                {repository.forksCount}
+              </span>
+              <a
+                href={repository.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Buka ${repository.fullName} di GitHub`}
+                className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-[var(--primary)] hover:underline"
+              >
+                <span>Buka GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        </BlurFade>
+      );
+    }
+
+    return (
+      <BlurFade
+        key={repository.id}
+        delay={Math.min(index * 0.035, 0.21)}
+        className="h-full"
+      >
+        <article className="group flex h-full flex-col rounded-2xl surface-card surface-card-interactive p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <Github
+                className="h-4 w-4 shrink-0 text-[var(--text-primary)]"
+                aria-hidden="true"
+              />
+              <span className="truncate font-mono text-xs text-[var(--text-muted)]">
+                {repository.fullName}
+              </span>
+            </div>
+            <ExternalLink
+              className="h-4 w-4 shrink-0 text-[var(--text-muted)]"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div className="mt-4 flex flex-1 flex-col">
+            <h3 className="text-[19px] font-medium leading-[1.28] tracking-[-0.015em] text-[var(--text-primary)]">
               <a
                 href={repository.htmlUrl}
                 target="_blank"
@@ -161,128 +227,68 @@ export const ProjectsSection: React.FC = () => {
                 {repository.name}
               </a>
             </h3>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">
               {repository.description || 'Repositori ini belum memiliki deskripsi.'}
             </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-4 text-xs text-[var(--text-secondary)]">
-            {repository.language && <span>{repository.language}</span>}
-            <span className="inline-flex items-center gap-1">
-              <Star className="h-3.5 w-3.5" aria-hidden="true" />
-              {repository.stargazersCount}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
-              {repository.forksCount}
-            </span>
-            <a
-              href={repository.htmlUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Buka ${repository.fullName} di GitHub`}
-              className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-[var(--primary)] hover:underline"
-            >
-              <span>Buka GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+
+            {repository.topics.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {repository.topics.slice(0, 4).map((topic) => (
+                  <span
+                    key={topic}
+                    className="rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] text-[var(--text-muted)]"
+                  >
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)]">
+              {repository.language && (
+                <span className="font-medium text-[var(--text-primary)]">
+                  {repository.language}
+                </span>
+              )}
+              <GitHubStars
+                value={repository.stargazersCount}
+                className="text-xs"
+              />
+              <span className="inline-flex items-center gap-1">
+                <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
+                {repository.forksCount}
+              </span>
+            </div>
+
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+              <span className="text-xs text-[var(--text-muted)]">
+                Diperbarui {formatShortDate(repository.updatedAt)}
+              </span>
+              <a
+                href={repository.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Buka ${repository.fullName} di GitHub`}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[var(--primary)] hover:underline"
+              >
+                <span>Lihat di GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            {repository.homepage && (
+              <a
+                href={repository.homepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              >
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                <span>Demo proyek</span>
+              </a>
+            )}
           </div>
         </article>
-      );
-    }
-
-    return (
-      <article
-        key={repository.id}
-        className="group flex flex-col rounded-2xl surface-card surface-card-interactive p-4 sm:p-5"
-      >
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <Github
-              className="h-4 w-4 shrink-0 text-[var(--text-primary)]"
-              aria-hidden="true"
-            />
-            <span className="truncate font-mono text-xs text-[var(--text-muted)]">
-              {repository.fullName}
-            </span>
-          </div>
-          <ExternalLink
-            className="h-4 w-4 shrink-0 text-[var(--text-muted)]"
-            aria-hidden="true"
-          />
-        </div>
-
-        <div className="mt-4 flex flex-1 flex-col">
-          <h3 className="text-[19px] font-medium leading-[1.28] tracking-[-0.015em] text-[var(--text-primary)]">
-            <a
-              href={repository.htmlUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors group-hover:text-[var(--primary)]"
-            >
-              {repository.name}
-            </a>
-          </h3>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-secondary)]">
-            {repository.description || 'Repositori ini belum memiliki deskripsi.'}
-          </p>
-
-          {repository.topics.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {repository.topics.slice(0, 4).map((topic) => (
-                <span
-                  key={topic}
-                  className="rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] text-[var(--text-muted)]"
-                >
-                  {topic}
-                </span>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)]">
-            {repository.language && (
-              <span className="font-medium text-[var(--text-primary)]">
-                {repository.language}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1">
-              <Star className="h-3.5 w-3.5" aria-hidden="true" />
-              {repository.stargazersCount}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
-              {repository.forksCount}
-            </span>
-          </div>
-
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-            <span className="text-xs text-[var(--text-muted)]">
-              Diperbarui {formatShortDate(repository.updatedAt)}
-            </span>
-            <a
-              href={repository.htmlUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Buka ${repository.fullName} di GitHub`}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[var(--primary)] hover:underline"
-            >
-              <span>Lihat di GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
-          {repository.homepage && (
-            <a
-              href={repository.homepage}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-            >
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-              <span>Demo proyek</span>
-            </a>
-          )}
-        </div>
-      </article>
+      </BlurFade>
     );
   };
 
@@ -504,14 +510,8 @@ export const ProjectsSection: React.FC = () => {
         )}
 
         {!loading && !error && filteredRepositories.length > 0 && (
-          <FadeContent
+          <div
             key={`repos-${viewMode}-${language}-${sort}`}
-            effect="fade"
-            blur={4}
-            duration={0.5}
-            stagger={0.06}
-            threshold={0.08}
-            ease="power2.out"
             className={
               viewMode === 'grid'
                 ? 'grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'
@@ -519,7 +519,7 @@ export const ProjectsSection: React.FC = () => {
             }
           >
             {filteredRepositories.map(renderRepository)}
-          </FadeContent>
+          </div>
         )}
       </div>
     </section>

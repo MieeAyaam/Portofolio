@@ -1,6 +1,7 @@
 import React from 'react';
-import { Moon, Sun, Search, Menu, X } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
 import { BrandMark } from '../ui/BrandMark';
+import { AnimatedThemeToggler } from '../ui/AnimatedThemeToggler';
 import GooeyNav, { type GooeyNavItem } from '../ui/GooeyNav';
 import { PROFILE } from '../../data/portfolioData';
 import type { RouteView, ThemeMode } from '../../types/portfolio';
@@ -28,7 +29,7 @@ interface NavbarProps {
   theme: ThemeMode;
   mobileMenuOpen: boolean;
   onNavigatePath: (path: string) => void;
-  onToggleTheme: () => void;
+  onThemeChange: (theme: ThemeMode) => void;
   onOpenPalette: () => void;
   onToggleMobileMenu: () => void;
 }
@@ -56,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   theme,
   mobileMenuOpen,
   onNavigatePath,
-  onToggleTheme,
+  onThemeChange,
   onOpenPalette,
   onToggleMobileMenu,
 }) => {
@@ -118,20 +119,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden xl:inline font-mono text-[11px]">Ctrl K</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onToggleTheme}
+            <AnimatedThemeToggler
+              theme={theme}
+              onThemeChange={onThemeChange}
               className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--surface)] transition-colors shrink-0 cursor-pointer"
-              aria-label={
-                theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'
-              }
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <Moon className="w-4 h-4" aria-hidden="true" />
-              )}
-            </button>
+            />
 
             <button
               type="button"

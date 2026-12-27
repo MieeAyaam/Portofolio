@@ -1,6 +1,7 @@
 import React from 'react';
-import { Moon, Sun, Search, ArrowRight } from 'lucide-react';
+import { Search, ArrowRight } from 'lucide-react';
 import { NAV_ITEMS } from './Navbar';
+import { AnimatedThemeToggler } from '../ui/AnimatedThemeToggler';
 import type { RouteView, ThemeMode } from '../../types/portfolio';
 
 interface MobileMenuProps {
@@ -8,7 +9,7 @@ interface MobileMenuProps {
   route: RouteView;
   theme: ThemeMode;
   onNavigatePath: (path: string) => void;
-  onToggleTheme: () => void;
+  onThemeChange: (theme: ThemeMode) => void;
   onOpenPalette: () => void;
   onClose: () => void;
 }
@@ -18,7 +19,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
   route,
   theme,
   onNavigatePath,
-  onToggleTheme,
+  onThemeChange,
   onOpenPalette,
   onClose,
 }) => {
@@ -70,26 +71,16 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
       </nav>
 
       <div className="mt-4 grid grid-cols-2 gap-2.5">
-        <button
-          type="button"
-          onClick={() => {
-            onToggleTheme();
+        <AnimatedThemeToggler
+          theme={theme}
+          onThemeChange={(nextTheme) => {
+            onThemeChange(nextTheme);
             onClose();
           }}
           className="btn-stone flex items-center justify-center gap-2 min-h-[44px] rounded-xl text-sm font-semibold cursor-pointer"
         >
-          {theme === 'dark' ? (
-            <>
-              <Sun className="w-4 h-4" aria-hidden="true" />
-              <span>Mode Terang</span>
-            </>
-          ) : (
-            <>
-              <Moon className="w-4 h-4" aria-hidden="true" />
-              <span>Mode Gelap</span>
-            </>
-          )}
-        </button>
+          {theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
+        </AnimatedThemeToggler>
 
         <button
           type="button"

@@ -22,6 +22,7 @@ import { ProjectDetailPage } from './components/pages/ProjectDetailPage';
 import { PrivacyPage } from './components/pages/PrivacyPage';
 import { HandoffPage } from './components/pages/HandoffPage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
+import { setThemeWithTransition } from './utils/themeTransition';
 import type {
   CommandPaletteItem,
   RouteView,
@@ -83,8 +84,13 @@ export default function App() {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
+    setThemeWithTransition(
+      theme === 'dark' ? 'light' : 'dark',
+      setTheme,
+      null,
+      { fromCenter: true }
+    );
+  }, [theme]);
 
   // Listen for browser back/forward navigation
   useEffect(() => {
@@ -297,7 +303,7 @@ export default function App() {
             theme={theme}
             mobileMenuOpen={mobileMenuOpen}
             onNavigatePath={navigatePath}
-            onToggleTheme={toggleTheme}
+            onThemeChange={setTheme}
             onOpenPalette={() => setPaletteOpen(true)}
             onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
           />
@@ -307,7 +313,7 @@ export default function App() {
             route={route}
             theme={theme}
             onNavigatePath={navigatePath}
-            onToggleTheme={toggleTheme}
+            onThemeChange={setTheme}
             onOpenPalette={() => setPaletteOpen(true)}
             onClose={() => setMobileMenuOpen(false)}
           />
@@ -320,7 +326,7 @@ export default function App() {
             theme={theme}
             onEnterHome={() => navigatePath('/home')}
             onNavigatePath={navigatePath}
-            onToggleTheme={toggleTheme}
+            onThemeChange={setTheme}
           />
         )}
 

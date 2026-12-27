@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, Moon, Sun } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BrandMark } from '../ui/BrandMark';
+import { AnimatedThemeToggler } from '../ui/AnimatedThemeToggler';
 import { MarbleBackdrop } from '../ui/MarbleBackdrop';
 import FadeContent from '../ui/FadeContent';
 import { PROFILE } from '../../data/portfolioData';
@@ -10,7 +11,7 @@ interface LandingPageProps {
   theme: ThemeMode;
   onEnterHome: () => void;
   onNavigatePath: (path: string) => void;
-  onToggleTheme: () => void;
+  onThemeChange: (theme: ThemeMode) => void;
 }
 
 const COVER_LINKS = [
@@ -24,7 +25,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   theme,
   onEnterHome,
   onNavigatePath,
-  onToggleTheme,
+  onThemeChange,
 }) => {
   return (
     <div className="relative min-h-[100dvh] w-full flex flex-col justify-between bg-[var(--bg)] text-[var(--text-primary)] overflow-hidden">
@@ -52,20 +53,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <span className="hidden sm:inline text-[11px] font-mono uppercase tracking-[0.16em] text-[var(--text-muted)]">
               2026
             </span>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={
-                theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'
-              }
+            <AnimatedThemeToggler
+              theme={theme}
+              onThemeChange={onThemeChange}
               className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/85 backdrop-blur-sm text-[var(--text-primary)] hover:bg-[var(--surface-elevated)] hover:border-[var(--primary)] transition-colors cursor-pointer shrink-0"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4" aria-hidden="true" />
-              ) : (
-                <Moon className="w-4 h-4" aria-hidden="true" />
-              )}
-            </button>
+            />
           </div>
         </div>
       </header>
